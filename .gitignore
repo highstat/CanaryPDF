@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+canary-output/
+bin/
+.DS_Store
+.pytest_cache/

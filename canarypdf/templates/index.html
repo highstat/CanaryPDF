@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4c8dff">
+  <title>CanaryPDF</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body class="terminal-body">
+  <div class="crt" aria-hidden="true"></div>
+
+  <main class="terminal-shell">
+    <div class="ascii-container">
+      <pre class="ascii-banner" aria-label="CanaryPDF logo">{{ ascii_logo }}</pre>
+    </div>
+
+    <form id="terminal-form" class="terminal-console" novalidate>
+      <div class="section-title">Выберите метод перехвата:</div>
+
+      <div class="action-list" id="action-list" role="radiogroup" aria-label="Метод перехвата">
+        {% for m in pdf_methods %}
+        <div class="action-row {% if loop.first %}is-active{% endif %}"
+             data-profile="{{ m.key }}"
+             role="radio"
+             aria-checked="{% if loop.first %}true{% else %}false{% endif %}"
+             tabindex="0">
+          <span class="action-cursor">&gt;</span>
+          <span class="action-name">{{ m.display }}</span>
+          <span class="action-summary">// {{ m.summary }}</span>
+        </div>
+        {% endfor %}
+      </div>
+
+      <input type="hidden" id="selected-profile" name="profile" value="{{ pdf_methods[0].key }}">
+      <input type="hidden" id="base-url" name="url" value="{{ default_url }}">
+
+      <div class="param-grid">
+        <div class="param-row">
+          <label for="param-ip" class="param-label">IP&gt;</label>
+          <div class="param-input-wrap">
+            <input id="param-ip" name="ip" type="text"
+                   class="param-input input-highlight"
+                   value="{{ default_ip }}" autocomplete="off" spellcheck="false" required>
+          </div>
+        </div>
+
+        <div class="param-row">
+          <label for="param-port" class="param-label">Порт&gt;</label>
+          <div class="param-input-wrap">
+            <input id="param-port" name="port" type="text"
+                   class="param-input"
+                   value="{{ default_port }}" autocomplete="off" spellcheck="false" required>
+          </div>
+        </div>
+
+        <div class="param-row">
+          <label for="param-text" class="param-label">Текст&gt;</label>
+          <div class="param-input-wrap">
+            <input id="param-text" name="text" type="text"
+                   class="param-input"
+                   value="{{ default_text }}" autocomplete="off" spellcheck="false" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal-actions">
+        <button type="submit" class="terminal-submit-btn" id="build-btn">
+          <span class="btn-text">&gt; СГЕНЕРИРОВАТЬ CANARY PDF</span>
+        </button>
+      </div>
+    </form>
+
+    <section class="terminal-feed" aria-labelledby="feed-title">
+      <div class="feed-header">
+        <span class="feed-prompt">&gt;</span>
+        <span id="feed-title">ТЕРМИНАЛ / ЖУРНАЛ ПЕРЕХОДОВ</span>
+        <span class="feed-status" id="feed-status">ГОТОВ К ПЕРЕХВАТУ</span>
+      </div>
+      <div id="feed-log" class="feed-log" aria-live="polite">
+        <div class="feed-line dim-line">&gt; Ожидание генерации... Сгенерируйте PDF, затем откройте его или кликните по странице.</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

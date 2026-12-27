@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "canarypdf"
+version = "1.2.0"
+description = "Build split-view and canary-test PDFs and watch viewer, clipboard, and parser callbacks live in your terminal."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "pikepdf>=8.0",
+    "pypdf>=4.0",
+    "pdfminer.six>=20221105",
+    "reportlab>=4.0",
+    "rich>=13.0",
+    "flask>=3.0",
+]
+
+[project.scripts]
+canarypdf = "canarypdf.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["canarypdf*"]
+
+[tool.setuptools.package-data]
+canarypdf = ["templates/*.html", "static/*.css", "static/*.js"]
